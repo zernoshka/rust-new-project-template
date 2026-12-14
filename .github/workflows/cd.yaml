@@ -27,9 +27,9 @@ jobs:
       - name: Checkout old example
         uses: actions/checkout@v7
         with:
-          repository: rust-github/rust-gh-example
+          repository: zernoshka/rust-gh-example
           path: old_example
-          ssh-key: ${{ secrets.GH_EXAMPLE_DEPLOY_SECRET }}
+          ssh-key: ${{ secrets.GH_DEPLOY_SECRET }}
 
       - name: move sources, mit license and Cargo.toml from old to new example
         run: |
