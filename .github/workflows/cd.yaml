@@ -7,7 +7,7 @@ jobs:
   synchronize_example:
     runs-on: ubuntu-latest
     env:
-      PROJECT_NAME: rust-gh-example
+      PROJECT_NAME: rust-template-example
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout old example
         uses: actions/checkout@v7
         with:
-          repository: zernoshka/rust-gh-example
+          repository: zernoshka/rust-template-example
           path: old_example
           ssh-key: ${{ secrets.GH_DEPLOY_SECRET }}
 
@@ -37,23 +37,23 @@ jobs:
           pwd
           echo "ls -al:"
           ls -al
-          rm rust-gh-example/src/main.rs
-          rm rust-gh-example/Cargo.toml
-          rm rust-gh-example/LICENSE-MIT
-          cp old_example/src/* rust-gh-example/src/
-          cp old_example/Cargo.toml rust-gh-example/Cargo.toml
-          cp old_example/LICENSE-MIT rust-gh-example/LICENSE-MIT
+          rm rust-template-example/src/main.rs
+          rm rust-template-example/Cargo.toml
+          rm rust-template-example/LICENSE-MIT
+          cp old_example/src/* rust-template-example/src/
+          cp old_example/Cargo.toml rust-template-example/Cargo.toml
+          cp old_example/LICENSE-MIT rust-template-example/LICENSE-MIT
       - name: update example
         run: |
           mkdir old_sources
           mv old_example/src/* old_sources
           cd old_example
           rm -rf * .gitignore .github/
-          echo "ls ../rust-gh-example:"
-          ls ../rust-gh-example
-          echo "ls ../rust-gh-example/src:"
-          ls ../rust-gh-example/src
-          mv ../rust-gh-example/* ../rust-gh-example/.github ../rust-gh-example/.gitignore .
+          echo "ls ../rust-template-example:"
+          ls ../rust-template-example
+          echo "ls ../rust-template-example/src:"
+          ls ../rust-template-example/src
+          mv ../rust-template-example/* ../rust-template-example/.github ../rust-template-example/.gitignore .
           echo "ls -al:"
           ls -al
           rm src/*
