@@ -1,1 +1,0 @@
-# rust-new-project-template
